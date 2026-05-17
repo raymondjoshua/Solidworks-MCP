@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Costi — Vintage Pop-Jazz</title>
+<meta name="description" content="Costi — pop-jazz vintage anni '70/'80 con uno stile lirico ironico e malinconico. Ascolta l'EP 2026 'Son cose che succedono'." />
+<meta property="og:title" content="Costi — Vintage Pop-Jazz" />
+<meta property="og:description" content="70s/80s vintage pop-jazz, ironico e malinconico. Nuovo EP 2026: Son cose che succedono." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream:   #f3e7cf;
+    --paper:   #ecdcb8;
+    --orange:  #d2622b;
+    --rust:    #a8401d;
+    --mustard: #e0a32e;
+    --brown:   #3a2417;
+    --deep:    #2a1810;
+    --ink:     #2d1c0f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Bricolage Grotesque', Georgia, serif;
+    background: var(--deep);
+    color: var(--cream);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Film-grain / paper texture overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  a { color: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px;
+    background: rgba(42, 24, 16, 0.0);
+    transition: background .3s ease, padding .3s ease;
+  }
+  nav.scrolled {
+    background: rgba(42, 24, 16, 0.92);
+    padding: 12px 28px;
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(224,163,46,0.25);
+  }
+  nav .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--mustard);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  nav .links { display: flex; gap: 26px; }
+  nav .links a {
+    text-decoration: none;
+    font-size: .82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: .8;
+    transition: opacity .2s, color .2s;
+  }
+  nav .links a:hover { opacity: 1; color: var(--mustard); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 120px 24px 80px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(224,163,46,0.18), transparent 60%),
+      linear-gradient(180deg, #3a2417 0%, #2a1810 60%, #2a1810 100%);
+  }
+
+  /* sunburst rays */
+  .hero .rays {
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(
+      from 0deg at 50% 38%,
+      rgba(210,98,43,0.10) 0deg 6deg,
+      transparent 6deg 18deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 38%, black 0, transparent 70%);
+            mask-image: radial-gradient(circle at 50% 38%, black 0, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero .kicker {
+    font-size: .8rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 18px;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: clamp(3.5rem, 14vw, 9rem);
+    line-height: .95;
+    color: var(--cream);
+    z-index: 1;
+    text-shadow: 4px 4px 0 var(--rust);
+  }
+  .hero .tag {
+    margin-top: 22px;
+    max-width: 540px;
+    font-size: 1.05rem;
+    color: var(--paper);
+    opacity: .85;
+    font-style: italic;
+    z-index: 1;
+  }
+  .hero .cta {
+    margin-top: 40px;
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    z-index: 1;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: .85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--cream);
+    box-shadow: 0 6px 0 var(--rust);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--rust); }
+  .btn-ghost {
+    border: 1px solid var(--mustard);
+    color: var(--mustard);
+  }
+  .btn-ghost:hover { background: var(--mustard); color: var(--deep); }
+
+  .scroll-hint {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    font-size: .7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--paper); opacity: .5;
+    z-index: 1;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,8px)} }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 100px 0; position: relative; }
+
+  .section-title {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    color: var(--mustard);
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 70px; height: 4px;
+    background: var(--orange);
+    margin-top: 10px;
+  }
+  .section-sub {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: .75rem;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  /* ABOUT */
+  #about { background: var(--paper); color: var(--ink); }
+  #about .section-title { color: var(--rust); }
+  #about .section-sub { color: var(--orange); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center;
+  }
+  .about-grid p { font-size: 1.12rem; margin-bottom: 18px; }
+  .about-grid p:first-of-type::first-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.4rem;
+    float: left;
+    line-height: .8;
+    padding: 6px 12px 0 0;
+    color: var(--orange);
+  }
+  .vinyl {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--paper) 0 16%, transparent 16.5%),
+      repeating-radial-gradient(circle at 50% 50%, #1a0f08 0 2px, #2a1810 2px 5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.4), inset 0 0 0 6px #0e0805;
+    position: relative;
+    animation: spin 14s linear infinite;
+  }
+  .vinyl::after {
+    content: "C";
+    position: absolute; inset: 38%;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+  }
+  @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+  /* MUSIC */
+  #music { background: linear-gradient(180deg, #2a1810, #3a2417); }
+  .releases { display: grid; grid-template-columns: repeat(2,1fr); gap: 26px; margin: 44px 0; }
+  .release {
+    background: rgba(243,231,207,0.05);
+    border: 1px solid rgba(224,163,46,0.25);
+    border-radius: 14px;
+    padding: 30px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .release:hover { transform: translateY(-4px); border-color: var(--mustard); }
+  .release .year {
+    font-size: .75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange);
+  }
+  .release h3 { font-size: 1.7rem; margin: 8px 0 6px; color: var(--cream); }
+  .release .kind { font-size: .85rem; opacity: .6; text-transform: uppercase; letter-spacing: 2px; }
+  .spotify-embed { margin-top: 30px; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  .spotify-embed iframe { display: block; border: 0; width: 100%; }
+
+  /* CONTACT */
+  #contact { background: var(--paper); color: var(--ink); text-align: center; }
+  #contact .section-title { color: var(--rust); }
+  #contact .section-sub { color: var(--orange); }
+  .socials { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+  .social {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px;
+    border-radius: 40px;
+    background: var(--brown);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .social:hover { transform: translateY(-2px); background: var(--orange); }
+  .social svg { width: 18px; height: 18px; fill: currentColor; }
+
+  footer {
+    background: var(--deep);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: .8rem;
+    letter-spacing: 2px;
+    color: var(--paper);
+    opacity: .55;
+    text-transform: uppercase;
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    nav .links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .vinyl { max-width: 260px; margin: 0 auto; }
+    .releases { grid-template-columns: 1fr; }
+    section { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">Costi</div>
+  <div class="links">
+    <a href="#about">Bio</a>
+    <a href="#music">Musica</a>
+    <a href="#contact">Contatti</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="rays"></div>
+  <div class="kicker">Vintage Pop-Jazz · 70s / 80s</div>
+  <h1>COSTI</h1>
+  <p class="tag">Ironico, malinconico, introspettivo. Il suono vintage degli anni '70 e '80, riletto con eleganza e disincanto.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://open.spotify.com/album/6ggBPBJdMz9g2au77rHGj9" target="_blank" rel="noopener">Ascolta su Spotify</a>
+    <a class="btn btn-ghost" href="#music">Ultime uscite</a>
+  </div>
+  <div class="scroll-hint">Scorri ↓</div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-sub">La storia</div>
+        <h2 class="section-title">Chi è Costi</h2>
+        <p>Costi ha un'identità artistica nettamente riconoscibile: un pop-jazz vintage di matrice anni '70 e '80, attraversato da una scrittura ironica, malinconica e introspettiva.</p>
+        <p>Dopo l'esperienza come bassista degli Street Clerks, intraprende il percorso solista. Pubblicazioni come l'album <em>Masochismo puro piacere</em> e il recente EP del 2026 <em>Son cose che succedono</em> tracciano una direzione estetica chiarissima e personale.</p>
+      </div>
+      <div class="reveal">
+        <div class="vinyl" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="music">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-sub">Discografia</div>
+      <h2 class="section-title">Musica</h2>
+    </div>
+    <div class="releases">
+      <div class="release reveal">
+        <div class="year">2026 · Nuova uscita</div>
+        <h3>Son cose che succedono</h3>
+        <div class="kind">EP</div>
+      </div>
+      <div class="release reveal">
+        <div class="year">Album</div>
+        <h3>Masochismo puro piacere</h3>
+        <div class="kind">LP</div>
+      </div>
+    </div>
+    <div class="spotify-embed reveal">
+      <iframe
+        title="Costi su Spotify"
+        src="https://open.spotify.com/embed/album/6ggBPBJdMz9g2au77rHGj9?utm_source=generator&theme=0"
+        height="420"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-sub">Resta in contatto</div>
+      <h2 class="section-title">Contatti &amp; Social</h2>
+      <p style="max-width:520px;margin:8px auto 0;">Tutti gli aggiornamenti, le date e i dietro le quinte sono su Instagram. Per booking e informazioni scrivi via email.</p>
+      <div class="socials">
+        <a class="social" href="https://www.instagram.com/costiconlaccento" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8.1a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zm6.2-8.3a1.15 1.15 0 11-2.3 0 1.15 1.15 0 012.3 0z"/></svg>
+          Instagram
+        </a>
+        <a class="social" href="https://open.spotify.com/album/6ggBPBJdMz9g2au77rHGj9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.62.62 0 01-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 11-.28-1.22c3.8-.87 7.07-.5 9.7 1.11.3.18.39.57.23.86zm1.23-2.74a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.69.25 1.07zm.11-2.85C14.83 8.96 9.4 8.78 6.3 9.72a.93.93 0 11-.54-1.78c3.56-1.08 9.56-.87 13.32 1.36a.93.93 0 11-.95 1.6z"/></svg>
+          Spotify
+        </a>
+        <a class="social" href="mailto:info@costi.it">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm.4 2L12 12.7 20.6 7H3.4zM20 9.3l-7.5 5a1 1 0 01-1 0L4 9.3V17h16V9.3z"/></svg>
+          info@costi.it
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> Costi · Vintage Pop-Jazz
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
